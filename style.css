@@ -1,0 +1,99 @@
+html,
+
+body {
+
+  height: 100%;
+
+  padding: 0;
+
+  margin: 0;
+
+  background: rgba(0, 0, 0, 0.851);
+
+}
+
+canvas {
+
+  position: absolute;
+
+  width: 100%;
+
+  height: 100%;
+
+}
+
+.box {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+.heart-name {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  /* Script / cursive primary font */
+  font-family: 'Dancing Script', 'Tangerine', 'Montserrat', cursive;
+  font-size: clamp(32px, 7.5vw, 85px);
+  letter-spacing: 0.6px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+  /* solid, high-contrast color so text is always visible */
+  /* vibrant pink fill with solid stroke for strong contrast */
+  color: #ff2d95;
+  -webkit-text-stroke: 1.6px rgba(0,0,0,0.9);
+  text-shadow: 0 12px 32px rgba(0,0,0,0.8), 0 2px 6px rgba(255,45,149,0.12);
+  transition: transform 300ms ease;
+  /* keep gentle pulse but subtle */
+  animation: pulse 2.6s ease-in-out infinite alternate;
+}
+
+/* Letter popping animation */
+.heart-name .letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(12px) scale(0.88);
+}
+.heart-name .letter.pop {
+  animation: pop 420ms cubic-bezier(.2,.9,.3,1) forwards;
+}
+@keyframes pop {
+  0% { opacity: 0; transform: translateY(12px) scale(0.88); }
+  60% { opacity: 1; transform: translateY(-6px) scale(1.06); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Mini heart that pops and floats */
+.mini-heart {
+  position: absolute;
+  pointer-events: none;
+  font-size: 10px;
+  text-align: center;
+  line-height: 1;
+  color: #ff2d95;
+  text-shadow: 0 4px 8px rgba(255,45,149,0.25);
+  transform: translate(-50%, -50%) scale(0.9);
+  opacity: 0;
+  animation: floatUp 900ms ease-out forwards;
+}
+@keyframes floatUp {
+  0% { opacity: 1; transform: translate(-50%, -50%) translateY(0) scale(0.9); }
+  100% { opacity: 0; transform: translate(-50%, -140%) translateX(var(--dx, 0px)) scale(0.6); }
+}
+
+@keyframes pulse {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 6px 18px rgba(0,0,0,0.35));
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.04);
+    filter: drop-shadow(0 12px 30px rgba(0,0,0,0.45));
+  }
+}
+
+/* Removed gradient clipping to ensure the text remains opaque and readable over the animation */
